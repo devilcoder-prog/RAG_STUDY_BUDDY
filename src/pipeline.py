@@ -26,15 +26,19 @@ def setup():
     init_db()
 
 
+
 def save_uploaded_files(uploaded_files):
     """
-    Saves uploaded file objects (from Streamlit's file_uploader) to data/raw/.
-    Kept here, not in app.py, so app.py doesn't need to know the raw folder path.
+    Saves uploaded files to data/raw/.
     """
+    os.makedirs(RAW_DIR, exist_ok=True)
+
     for file in uploaded_files:
         save_path = os.path.join(RAW_DIR, file.name)
+
         with open(save_path, "wb") as f:
             f.write(file.getbuffer())
+
 
 
 def process_documents():
