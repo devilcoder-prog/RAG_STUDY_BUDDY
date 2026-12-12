@@ -7,14 +7,16 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(BASE_DIR, "storage", "study_buddy.db")
 
 
+
 def get_connection():
     """
-    Returns a new SQLite connection.
-    We open/close per operation rather than keeping one global
-    connection open — safer for a Streamlit app where multiple
-    reruns can happen.
+    Creates the storage directory if it does not exist
+    and returns a SQLite database connection.
     """
-    return sqlite3.connect(DB_PATH)
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+
+    return sqlite3.connect(DB_PATH, timeout=30)
+
 
 
 def init_db():
